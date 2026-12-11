@@ -19,7 +19,7 @@ NYC TLC Parquet files (3 months)
    PostgreSQL (hourly_trip_stats, pipeline_runs)
 
 Docker Compose runs PostgreSQL and the pipeline container.
-Windows Task Scheduler starts the run automatically (scripts/run_pipeline.bat).
+A Windows launcher (scripts/run_pipeline.bat) is provided for Task Scheduler; scheduled runs are not yet demonstrated.
 ```
 
 | Stage | Tool | Why |
@@ -36,7 +36,7 @@ Windows Task Scheduler starts the run automatically (scripts/run_pipeline.bat).
 Requirements: Docker Desktop (give it at least 6 GB RAM) and Git.
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/Shubham-2308/nyc-taxi-batch-pipeline.git
 cd nyc-taxi-batch-pipeline
 copy .env.example .env          # Windows (use cp on Mac/Linux), then edit the password
 docker compose up -d postgres   # starts PostgreSQL and creates the tables
@@ -79,7 +79,7 @@ how many rows were rejected per reason.
 
 - **Reliability:** download retries and size validation; per-file schema casting (the TLC changes
   column types between months); transactional database load; row-count verification; non-zero exit on failure.
-- **Reproducibility:** everything runs in Docker with pinned versions; configuration in `.env`;
+- **Reproducibility:** everything runs in Docker; PySpark and base images are version-pinned, other packages use minimum versions; configuration in `.env`;
   idempotent loads (rerunning never duplicates rows).
 - **Security:** credentials only in `.env` (git-ignored); no credentials in code or compose file.
   For a real deployment use a least-privilege database user and a secrets manager.
@@ -104,9 +104,8 @@ This changes the ingestion and processing stages, while storage and the database
 
 ## Own work and sources
 
-The pipeline code, tests and configuration in this repository were written for this portfolio.
-Data source: NYC Taxi and Limousine Commission trip record data. Learning references (Docker, Spark,
-and a Kafka streaming tutorial used to understand the real-time extension) are listed in the written report.
+Own contribution and tools, including AI assistance, are stated in the Phase 3 abstract.
+Data source: NYC Taxi and Limousine Commission trip record data. Full references are in the written report.
 
 ## Project structure
 
